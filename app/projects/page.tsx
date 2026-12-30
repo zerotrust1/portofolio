@@ -7,46 +7,45 @@ import Link from "next/link";
 export default function ProjectsPage() {
   const projects = [
     {
-      title: "Nocturne",
+      title: "en-micro Lens",
       description:
-        "AI-automated night-shift Network Operations Center (NOC) monitoring system tailored for Internet Service Providers (ISPs), parsing network alerts, routing anomalies, and fiber outage events.",
+        "A public search engine for internet assets. Find websites by CMS, plugin, version, country, network, certificate or open port, across 105 million indexed sites.",
       longDescription:
-        "Nocturne provides 24/7 intelligent triage for ISP network operations. It integrates with network monitoring tools, analyzes BGP/OSPF route state changes, detects fiber cut events, and generates incident summaries for on-call network engineers.",
-      tags: ["Networking", "AI Automation", "ISP Operations", "Python", "BGP/OSPF"],
-      link: "https://github.com/rel7z/nocturne",
+        "en-micro Lens identifies the technology behind public websites and makes it searchable. As of December 2026 it covers 105 million websites, 34 million with an identified CMS, and 18 million open ports. It runs on Go, PostgreSQL and Next.js on AWS, and was built with AI-assisted development.",
+      tags: ["Go", "PostgreSQL", "Next.js", "AWS", "Cybersecurity"],
+      link: "https://en-micro.online",
       features: [
-        "24/7 ISP NOC Monitoring",
-        "Automated Alert Triage",
-        "Routing Anomaly Detection",
-        "Incident Escalation & Logging",
+        "Search by CMS, Plugin and Version",
+        "Open Port and Certificate Search",
+        "IP Address and Range Lookup",
+        "CSV Export and API",
       ],
       documentation: [
         {
-          label: "Source Code (GitHub)",
-          url: "https://github.com/rel7z/nocturne",
+          label: "Open en-micro Lens",
+          url: "https://en-micro.online",
+        },
+        {
+          label: "Documentation",
+          url: "https://en-micro.online/docs",
         },
       ],
     },
     {
-      title: "CamouDesk",
+      title: "Nocturne",
       description:
-        "Open-source macOS anti-detect browser profile manager powered by Camoufox and PyWebView for privacy, fingerprint spoofing, and isolated multi-profile management.",
+        "A network operations tool for Internet Service Providers. It discovers MikroTik, Huawei and Juniper devices over SSH, maps how they connect, and tracks every configuration change.",
       longDescription:
-        "CamouDesk is an advanced macOS application designed for privacy-conscious developers and security researchers. It leverages the Camoufox anti-detect engine with PyWebView to provide hardware fingerprint spoofing, isolated cookie and session storage, and seamless multi-profile browser management.",
-      tags: ["macOS", "Python", "Anti-Detect", "Camoufox", "Privacy"],
-      link: "https://github.com/rel7z/camoudesk",
+        "Nocturne gives an ISP network team one place to see its devices, links and configurations. It builds the topology from what the devices report about their neighbours, backs up configurations to Git every night, and flags changes. It is self-hosted, works offline, and is written in TypeScript with SQLite. The repository is private.",
+      tags: ["TypeScript", "Node.js", "SQLite", "Networking", "ISP Operations"],
+      link: "",
       features: [
-        "Hardware Fingerprint Spoofing",
-        "Isolated Profile Management",
-        "Camoufox Browser Engine",
-        "Native macOS GUI Interface",
+        "Device Discovery over SSH",
+        "Automatic Topology Map",
+        "Nightly Configuration Backups to Git",
+        "Configuration Change Alerts",
       ],
-      documentation: [
-        {
-          label: "Source Code (GitHub)",
-          url: "https://github.com/rel7z/camoudesk",
-        },
-      ],
+      documentation: [],
     },
     {
       title: "Cipher Identifier",
@@ -158,14 +157,18 @@ export default function ProjectsPage() {
                               {project.title}
                             </h4>
                           </div>
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm text-blue-600 dark:text-blue-400 hover:underline mt-2 inline-flex items-center gap-1"
-                          >
-                            Visit Project <span>↗</span>
-                          </a>
+                          {project.link ? (
+                            <a
+                              href={project.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-sm text-blue-600 dark:text-blue-400 hover:underline mt-2 inline-flex items-center gap-1"
+                            >
+                              Visit Project <span>↗</span>
+                            </a>
+                          ) : (
+                            <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">Private repository</span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -191,22 +194,24 @@ export default function ProjectsPage() {
                     </div>
 
                     {/* Documentation Links */}
-                    <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                      <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Resources</p>
-                      <div className="flex flex-wrap gap-3">
-                        {project.documentation.map((doc, docIndex) => (
-                          <a
-                            key={docIndex}
-                            href={doc.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-4 py-2 text-sm bg-black dark:bg-white text-white dark:text-black rounded-lg hover:opacity-80 active:scale-95 transition-all duration-200"
-                          >
-                            {doc.label}
-                          </a>
-                        ))}
+                    {project.documentation.length > 0 && (
+                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Resources</p>
+                        <div className="flex flex-wrap gap-3">
+                          {project.documentation.map((doc, docIndex) => (
+                            <a
+                              key={docIndex}
+                              href={doc.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-4 py-2 text-sm bg-black dark:bg-white text-white dark:text-black rounded-lg hover:opacity-80 active:scale-95 transition-all duration-200"
+                            >
+                              {doc.label}
+                            </a>
+                          ))}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               </Reveal>

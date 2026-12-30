@@ -11,46 +11,45 @@ import { certGroups } from "../data/certGroups";
 
 const projects = [
   {
-    title: "Nocturne",
+    title: "en-micro Lens",
     description:
-      "AI-automated night-shift Network Operations Center (NOC) monitoring system tailored for Internet Service Providers (ISPs), parsing network alerts, routing anomalies, and fiber outage events.",
+      "A public search engine for internet assets. Find websites by CMS, plugin, version, country, network, certificate or open port, across 105 million indexed sites.",
     longDescription:
-      "Nocturne provides 24/7 intelligent triage for ISP network operations. It integrates with network monitoring tools, analyzes BGP/OSPF route state changes, detects fiber cut events, and generates incident summaries for on-call network engineers.",
-    tags: ["Networking", "AI Automation", "ISP Operations", "Python", "BGP/OSPF"],
-    link: "https://github.com/rel7z/nocturne",
+      "en-micro Lens identifies the technology behind public websites and makes it searchable. As of December 2026 it covers 105 million websites, 34 million with an identified CMS, and 18 million open ports. It runs on Go, PostgreSQL and Next.js on AWS, and was built with AI-assisted development.",
+    tags: ["Go", "PostgreSQL", "Next.js", "AWS", "Cybersecurity"],
+    link: "https://en-micro.online",
     features: [
-      "24/7 ISP NOC Monitoring",
-      "Automated Alert Triage",
-      "Routing Anomaly Detection",
-      "Incident Escalation & Logging",
+      "Search by CMS, Plugin and Version",
+      "Open Port and Certificate Search",
+      "IP Address and Range Lookup",
+      "CSV Export and API",
     ],
     documentation: [
       {
-        label: "Source Code (GitHub)",
-        url: "https://github.com/rel7z/nocturne",
+        label: "Open en-micro Lens",
+        url: "https://en-micro.online",
+      },
+      {
+        label: "Documentation",
+        url: "https://en-micro.online/docs",
       },
     ],
   },
   {
-    title: "CamouDesk",
+    title: "Nocturne",
     description:
-      "Open-source macOS anti-detect browser profile manager powered by Camoufox and PyWebView for privacy, fingerprint spoofing, and isolated multi-profile management.",
+      "A network operations tool for Internet Service Providers. It discovers MikroTik, Huawei and Juniper devices over SSH, maps how they connect, and tracks every configuration change.",
     longDescription:
-      "CamouDesk is an advanced macOS application designed for privacy-conscious developers and security researchers. It leverages the Camoufox anti-detect engine with PyWebView to provide hardware fingerprint spoofing, isolated cookie and session storage, and seamless multi-profile browser management.",
-    tags: ["macOS", "Python", "Anti-Detect", "Camoufox", "Privacy"],
-    link: "https://github.com/rel7z/camoudesk",
+      "Nocturne gives an ISP network team one place to see its devices, links and configurations. It builds the topology from what the devices report about their neighbours, backs up configurations to Git every night, and flags changes. It is self-hosted, works offline, and is written in TypeScript with SQLite. The repository is private.",
+    tags: ["TypeScript", "Node.js", "SQLite", "Networking", "ISP Operations"],
+    link: "",
     features: [
-      "Hardware Fingerprint Spoofing",
-      "Isolated Profile Management",
-      "Camoufox Browser Engine",
-      "Native macOS GUI Interface",
+      "Device Discovery over SSH",
+      "Automatic Topology Map",
+      "Nightly Configuration Backups to Git",
+      "Configuration Change Alerts",
     ],
-    documentation: [
-      {
-        label: "Source Code (GitHub)",
-        url: "https://github.com/rel7z/camoudesk",
-      },
-    ],
+    documentation: [],
   },
   {
     title: "Cipher Identifier",
@@ -194,14 +193,18 @@ export default function Home() {
             <div className="space-y-6">
               <div>
                 <h3 className="text-3xl font-bold text-black dark:text-white mb-2">{project.title}</h3>
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 dark:text-blue-400 hover:underline text-sm inline-flex items-center gap-1 font-medium"
-                >
-                  Visit Project <span>↗</span>
-                </a>
+                {project.link ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 dark:text-blue-400 hover:underline text-sm inline-flex items-center gap-1 font-medium"
+                  >
+                    Visit Project <span>↗</span>
+                  </a>
+                ) : (
+                  <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">Private repository</span>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -229,22 +232,24 @@ export default function Home() {
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Resources</h4>
-                <div className="flex flex-wrap gap-3">
-                  {project.documentation.map((doc, docIndex) => (
-                    <a
-                      key={docIndex}
-                      href={doc.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2 text-sm bg-black dark:bg-white text-white dark:text-black rounded-lg hover:opacity-85 active:scale-95 transition-all duration-200 font-medium"
-                    >
-                      {doc.label}
-                    </a>
-                  ))}
+              {project.documentation.length > 0 && (
+                <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                  <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Resources</h4>
+                  <div className="flex flex-wrap gap-3">
+                    {project.documentation.map((doc, docIndex) => (
+                      <a
+                        key={docIndex}
+                        href={doc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 text-sm bg-black dark:bg-white text-white dark:text-black rounded-lg hover:opacity-85 active:scale-95 transition-all duration-200 font-medium"
+                      >
+                        {doc.label}
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -446,7 +451,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 1. Featured Projects Section (Top 2: Nocturne & CamouDesk) */}
+      {/* 1. Featured Projects Section (Top 2) */}
       <section id="projects" className="w-full px-6 md:px-8 py-20 border-t border-gray-200 dark:border-gray-800 scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <Reveal>
@@ -459,7 +464,7 @@ export default function Home() {
                   Projects
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                  Top ISP automation systems and macOS anti-detect utilities
+                  Internet asset search and ISP network operations
                 </p>
               </div>
               <Link
@@ -471,7 +476,7 @@ export default function Home() {
             </div>
           </Reveal>
 
-          {/* Top 2 Projects Displayed on Homepage: Nocturne & CamouDesk */}
+          {/* Top 2 Projects Displayed on Homepage */}
           <div className="space-y-6">
             {projects.slice(0, 2).map((project, index) => (
               <Reveal key={index} delay={index * 120} className="block">
@@ -511,14 +516,18 @@ export default function Home() {
                     </p>
 
                     <div className="pt-2 flex items-center gap-4">
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 font-medium"
-                      >
-                        Visit Project <span>↗</span>
-                      </a>
+                      {project.link ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 font-medium"
+                        >
+                          Visit Project <span>↗</span>
+                        </a>
+                      ) : (
+                        <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">Private repository</span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -529,7 +538,7 @@ export default function Home() {
           <Reveal className="flex justify-center pt-10">
             <Link href="/projects">
               <button className="flex items-center gap-2 px-8 py-3.5 bg-black dark:bg-white text-white dark:text-black font-semibold rounded-xl hover:opacity-85 active:scale-95 transition-all duration-200">
-                <span>View All 5 Projects</span>
+                <span>View All {projects.length} Projects</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
