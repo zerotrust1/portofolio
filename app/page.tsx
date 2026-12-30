@@ -121,7 +121,7 @@ const experiences = [
     role: "Network Engineer",
     company: "PT Internusa Duta Makmur",
     period: "August 2026 – Present",
-    location: "Banyuwangi, Indonesia",
+    location: "Surabaya, Indonesia",
     type: "Full-time",
     isCurrent: true,
     highlights: [
@@ -262,7 +262,7 @@ export default function Home() {
       title: "Network Engineer",
       badge: "Carrier-Grade Backbone & Routing Security",
       summary:
-        "Network Engineer at PT Internusa Duta Makmur in Banyuwangi, specializing in carrier-grade ISP backbone routing across Juniper MX204, Huawei S6730 100GE rings, BGP DFZ peering, MPLS L2VC, and perimeter DDoS mitigation.",
+        "Network Engineer at PT Internusa Duta Makmur in Surabaya, specializing in carrier-grade ISP backbone routing across Juniper MX204, Huawei S6730 100GE rings, BGP DFZ peering, MPLS L2VC, and perimeter DDoS mitigation.",
       icon: Network,
     },
     cybersecurity: {
