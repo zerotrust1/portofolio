@@ -125,9 +125,9 @@ const experiences = [
     type: "Full-time",
     isCurrent: true,
     highlights: [
-      "Architect and administer carrier-grade ISP infrastructure across Juniper MX204, Huawei S6730, and MikroTik CCR2116 routers, sustaining 99.99% regional uptime across 100GE fiber rings via OSPF Area 0, BFD sub-50ms convergence, and MPLS L2VC circuits.",
-      "Engineer upstream BGP peering policies, Juniper DFZ export prefix-list filters, and stateful firewall policers, eliminating inter-POP asymmetric routing blackholes and mitigating volumetric DDoS/SYN floods across 10+ Gbps uplinks.",
-      "Automate network monitoring and telemetry triage across 150+ core devices using Python REST APIs and PRTG, deploying WireGuard administrative overlays and fq_codel AQM to reduce customer latency jitter by 35%.",
+      "Configure and maintain Juniper MX204, Huawei S6730 and MikroTik CCR2116 equipment using OSPF, BFD and MPLS L2VC.",
+      "Maintain BGP peering policies, export filters and firewall policers on upstream links.",
+      "Automate monitoring with Python and PRTG, and trace routing faults from packet captures in Wireshark and tcpdump.",
     ],
   },
   {
@@ -138,22 +138,22 @@ const experiences = [
     type: "Full-time",
     isCurrent: false,
     highlights: [
-      "Hardened 50+ Linux hosting servers against automated brute-force attacks and credential stuffing using fail2ban, iptables, and SSH key policies.",
-      "Triaged anomalous traffic and suspected brute-force attacks by auditing Linux syslog, auth.log, and Nginx web server access logs under strict SLAs.",
-      "Advised hosting clients on post-compromise cleanup and PHP/WordPress backdoor mitigation following unauthorized intrusions.",
+      "Resolved customer tickets on Linux VPS: operating system faults, web application errors, Nginx, DNS and SSL.",
+      "Hardened servers with iptables, fail2ban and SSH keys, and reviewed auth and web logs for suspicious access.",
+      "Cleaned PHP and WordPress backdoors from compromised customer sites.",
     ],
   },
   {
-    role: "Security Researcher & CTF Practitioner",
-    company: "Offensive Security Research & Vulnerability Labs",
-    period: "2024 – Present",
+    role: "Independent Security Researcher",
+    company: "Self-directed research and CTF",
+    period: "2025 – Present",
     location: "Remote",
     type: "Personal Research",
     isCurrent: true,
     highlights: [
-      "Completed 100% of the Junior Cybersecurity Analyst (Path 419) on Hack The Box Academy covering Web Application Pentesting and Privilege Escalation.",
-      "Solved and published comprehensive technical writeups for 26 advanced security challenges in Hidden Investigations CTF 2026 on GitHub.",
-      "Developed automated exploit scripts and constraint solvers in Python (Pwntools, Scapy) and Z3 SMT solver.",
+      "Completed the Junior Cybersecurity Analyst path on Hack The Box Academy.",
+      "Published 26 solutions from Hidden Investigations CTF 2026, mostly digital forensics and reverse engineering.",
+      "Wrote Python solvers for CTF challenges using Z3 and Scapy.",
     ],
   },
 ];
@@ -262,7 +262,7 @@ export default function Home() {
       title: "Network Engineer",
       badge: "Carrier-Grade Backbone & Routing Security",
       summary:
-        "Network Engineer at PT Internusa Duta Makmur in Surabaya, specializing in carrier-grade ISP backbone routing across Juniper MX204, Huawei S6730 100GE rings, BGP DFZ peering, MPLS L2VC, and perimeter DDoS mitigation.",
+        "Network Engineer at PT Internusa Duta Makmur in Surabaya, working with Juniper MX204, Huawei S6730 and MikroTik CCR2116 equipment, BGP peering, OSPF, and MPLS L2VC.",
       icon: Network,
     },
     cybersecurity: {
