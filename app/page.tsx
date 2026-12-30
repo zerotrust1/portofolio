@@ -266,10 +266,10 @@ export default function Home() {
       icon: Network,
     },
     cybersecurity: {
-      title: "Cybersecurity Expert",
+      title: "Security Engineer",
       badge: "JNCIA-SEC & Google Cybersecurity",
       summary:
-        "Cybersecurity Expert specializing in perimeter defense, network security architecture, vulnerability assessment, and responsible disclosure. Certified in JNCIA-SEC, Google Cybersecurity, and HTB Academy Junior Cybersecurity Analyst.",
+        "Security Engineer with hands-on practice in web application testing, vulnerability reporting, log analysis, and Linux hardening. Certified in JNCIA-SEC, Google Cybersecurity, and HTB Academy Junior Cybersecurity Analyst.",
       icon: ShieldCheck,
     },
     developer: {
@@ -408,7 +408,7 @@ export default function Home() {
                 }`}
               >
                 <ShieldCheck className="w-4 h-4" />
-                Cybersecurity Expert
+                Security Engineer
               </button>
               <button
                 onClick={() => setActiveRole("developer")}
